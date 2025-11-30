@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NekoTech Dashboard | Control Center</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-cat"></i>
+                <h2>NekoTech</h2>
+            </div>
+            <ul>
+                <li class="active" data-target="overview">
+                    <i class="fa-solid fa-chart-line"></i> <span>Overview</span>
+                </li>
+                <li data-target="legal">
+                    <i class="fa-solid fa-scale-balanced"></i> <span>Legal & Fiscal</span>
+                </li>
+                <li data-target="financial">
+                    <i class="fa-solid fa-coins"></i> <span>Finanzas</span>
+                </li>
+                <li data-target="agile">
+                    <i class="fa-solid fa-people-group"></i> <span>Agile & Org</span>
+                </li>
+                <li data-target="risk">
+                    <i class="fa-solid fa-shield-halved"></i> <span>Riesgos & Control</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Dashboard de Gestión Empresarial</h1>
+                <div class="date-display" id="currentDate"></div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <div class="kpi-grid">
+                    <div class="card kpi-card">
+                        <h3>Ingresos Totales (YTD)</h3>
+                        <p class="value">$225,000</p>
+                        <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12% vs mes anterior</span>
+                    </div>
+                    <div class="card kpi-card">
+                        <h3>Margen Neto</h3>
+                        <p class="value">28%</p>
+                        <span class="trend stable"><i class="fa-solid fa-minus"></i> Estable</span>
+                    </div>
+                    <div class="card kpi-card">
+                        <h3>Sprint Actual</h3>
+                        <p class="value">85%</p>
+                        <span class="trend up">Completado</span>
+                    </div>
+                    <div class="card kpi-card">
+                        <h3>Satisfacción Cliente</h3>
+                        <p class="value">4.8/5</p>
+                        <span class="trend up"><i class="fa-solid fa-star"></i> Alta</span>
+                    </div>
+                </div>
+                
+                <div class="charts-row">
+                    <div class="card chart-container">
+                        <h3>Resumen Financiero (3 Meses)</h3>
+                        <canvas id="mainFinancialChart"></canvas>
+                    </div>
+                    <div class="card chart-container">
+                        <h3>Distribución de Ingresos</h3>
+                        <canvas id="revenueDistributionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Legal & Fiscal Section -->
+            <section id="legal" class="dashboard-section">
+                <div class="grid-2-col">
+                    <div class="card info-card">
+                        <h3><i class="fa-solid fa-building"></i> Estructura Legal</h3>
+                        <ul class="details-list">
+                            <li><strong>Razón Social:</strong> NekoTech S. de R.L.</li>
+                            <li><strong>Fundamento:</strong> LGSM Art. 58</li>
+                            <li><strong>Socios:</strong> 4 (Responsabilidad Limitada al capital)</li>
+                            <li><strong>Capital Social:</strong> $120,000 MXN</li>
+                        </ul>
+                    </div>
+                    <div class="card info-card">
+                        <h3><i class="fa-solid fa-file-invoice-dollar"></i> Régimen Fiscal</h3>
+                        <ul class="details-list">
+                            <li><strong>Régimen:</strong> RESICO Personas Morales</li>
+                            <li><strong>RFC:</strong> NEKO231101XYZ</li>
+                            <li><strong>Ingresos Est.:</strong> $900,000 MXN Anuales</li>
+                            <li><strong>Obligaciones:</strong> ISR, IVA Mensual, DIOT, Anual.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card full-width">
+                    <h3>Calendario de Obligaciones Fiscales</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="date">Dia 17</div>
+                            <div class="content">Declaración Mensual (ISR e IVA)</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="date">Mensual</div>
+                            <div class="content">DIOT (Operaciones con Terceros)</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="date">Anual</div>
+                            <div class="content">Declaración Anual (Abril)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Financial Section -->
+            <section id="financial" class="dashboard-section">
+                <div class="card full-width">
+                    <h3>Proyección Financiera - 3 Escenarios</h3>
+                    <div class="chart-controls">
+                        <button class="btn active" onclick="updateFinancialChart('conservative')">Conservador</button>
+                        <button class="btn" onclick="updateFinancialChart('medium')">Medio</button>
+                        <button class="btn" onclick="updateFinancialChart('optimistic')">Optimista</button>
+                    </div>
+                    <canvas id="scenariosChart"></canvas>
+                </div>
+                <div class="grid-2-col">
+                    <div class="card">
+                        <h3>Punto de Equilibrio</h3>
+                        <div class="break-even-display">
+                            <div class="be-value">$45,000 MXN / Mes</div>
+                            <p>Ventas necesarias para cubrir costos fijos y variables.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Estructura de Costos</h3>
+                        <canvas id="costsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agile & Org Section -->
+            <section id="agile" class="dashboard-section">
+                <div class="grid-2-col">
+                    <div class="card">
+                        <h3>Organigrama</h3>
+                        <div class="org-chart">
+                            <div class="node director">Dirección General</div>
+                            <div class="connector"></div>
+                            <div class="level-2">
+                                <div class="node">Admin & Finanzas</div>
+                                <div class="node">Tecnología & Desarrollo</div>
+                                <div class="node">Ventas & Mkt</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Sprint Burndown Chart</h3>
+                        <canvas id="burndownChart"></canvas>
+                    </div>
+                </div>
+                <div class="card full-width">
+                    <h3>Sprint Backlog: Lanzamiento v1.0</h3>
+                    <div class="kanban-board">
+                        <div class="kanban-col todo">
+                            <h4>To Do</h4>
+                            <div class="task-card">Campaña TikTok</div>
+                            <div class="task-card">SEO Audit</div>
+                        </div>
+                        <div class="kanban-col in-progress">
+                            <h4>In Progress</h4>
+                            <div class="task-card">Integración Pasarela de Pago</div>
+                            <div class="task-card">Diseño Banners</div>
+                        </div>
+                        <div class="kanban-col done">
+                            <h4>Done</h4>
+                            <div class="task-card">Configuración Servidor</div>
+                            <div class="task-card">Logo Final</div>
+                            <div class="task-card">Registro Dominio</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk & Control Section -->
+            <section id="risk" class="dashboard-section">
+                <div class="card full-width">
+                    <h3>Matriz de Riesgos</h3>
+                    <table class="risk-table">
+                        <thead>
+                            <tr>
+                                <th>Riesgo</th>
+                                <th>Probabilidad</th>
+                                <th>Impacto</th>
+                                <th>Acción Preventiva</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aumento precios hardware</td>
+                                <td><span class="badge high">Alta</span></td>
+                                <td><span class="badge high">Alto</span></td>
+                                <td>Stock de seguridad y contratos con proveedores.</td>
+                            </tr>
+                            <tr>
+                                <td>Competencia agresiva</td>
+                                <td><span class="badge medium">Media</span></td>
+                                <td><span class="badge medium">Medio</span></td>
+                                <td>Fidelización y nicho Otaku específico.</td>
+                            </tr>
+                            <tr>
+                                <td>Fallas en envíos</td>
+                                <td><span class="badge low">Baja</span></td>
+                                <td><span class="badge high">Alto</span></td>
+                                <td>Seguro de envío y múltiples paqueterías.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-2-col">
+                    <div class="card">
+                        <h3>Políticas Internas</h3>
+                        <ul class="policy-list">
+                            <li><i class="fa-solid fa-check"></i> <strong>Pagos:</strong> 50% anticipo, 50% contra entrega.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Calidad:</strong> Pruebas de estrés a todos los equipos.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Soporte:</strong> Respuesta en < 24 horas.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Propuesta de Innovación</h3>
+                        <p><strong>Configurador PC 3D en Web:</strong> Permitir a los clientes visualizar su ensamble con componentes RGB en tiempo real antes de comprar.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
